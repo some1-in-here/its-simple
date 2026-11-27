@@ -32,8 +32,8 @@ export class DownloadResultAggregator {
         this.totalMs += value.elapsedMs;
     }
 
-    getTotalMs(): number {
-        return this.totalMs;
+    getTotalSec(): number {
+        return this.totalMs / DownloadResultAggregator.MS_PER_SEC;
     }
     getTotalBytes(): number {
         return this.totalBytes;
@@ -43,9 +43,7 @@ export class DownloadResultAggregator {
     }
     getAvgMiBPerSecond(): number {
         const totalMiB = (this.totalBytes / DownloadResultAggregator.BYTES_PER_MIB);
-        const totalSec = (this.totalMs / DownloadResultAggregator.MS_PER_SEC);
-
-        return totalMiB / totalSec;
+        return totalMiB / this.getTotalSec();
     }
 }
 
@@ -73,5 +71,5 @@ export async function download(url: URL): Promise<DownloadResult> {
         reader.releaseLock();
     }
 
-    return { bytes, elapsedMs: performance.now() - start };
+    return new DownloadResult(bytes, performance.now() - start);
 }

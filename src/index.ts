@@ -16,9 +16,10 @@ async function main(): Promise<void> {
         }
     }
 
-    console.log(`Среднее время запроса: ${resultsAggregator.getAvgTimePerRequest().toFixed(1)} мс`);
     console.log(`Скачано всего: ${resultsAggregator.getTotalBytes()} байт`);
-    console.log(`Средняя скорость скачивания: ${resultsAggregator.getAvgMiBPerSecond().toFixed(2)} МиБ/с`);
+    console.log(`Скачано за: ${resultsAggregator.getTotalSec()} сек`);
+    console.log(`Среднее время запроса: ${resultsAggregator.getAvgTimePerRequest()} мс`);
+    console.log(`Средняя скорость скачивания: ${resultsAggregator.getAvgMiBPerSecond()} МиБ/с`);
 }
 
 main().catch((error: unknown) => {
