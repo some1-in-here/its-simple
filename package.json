@@ -1,0 +1,16 @@
+{
+  "name": "its-simple",
+  "version": "0.1.0",
+  "description": "апп",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
